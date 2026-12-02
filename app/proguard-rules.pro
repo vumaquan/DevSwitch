@@ -1,0 +1,2 @@
+-keep class com.maquan.devswitch.widget.** { *; }
+-keep class com.maquan.devswitch.tile.** { *; }

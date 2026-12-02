@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Protected development permission: granted once via ADB, persists across reboots & Dev Mode OFF -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Benign permission to detect active Wi-Fi before enabling Wireless Debugging -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Keep Home Screen widgets synchronized after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Narrow visibility only for ZFold8 GamePad to display friendly name & fallback restore -->
+    <queries>
+        <package android:name="com.zfold8.controller" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:resizeableActivity="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DevSwitch">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Widget 1: Compact 1-tap toggle (1x1 / 2x1, ideal for Z Fold Cover & Main Screen) -->
+        <receiver
+            android:name=".widget.CompactWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_compact_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_compact_info" />
+        </receiver>
+
+        <!-- Widget 2: Status Bar 1-tap toggle (4x1, shows DEV / USB / Wi-Fi pills + 1-tap button) -->
+        <receiver
+            android:name=".widget.StatusBarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_statusbar_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_statusbar_info" />
+        </receiver>
+
+        <!-- Internal non-exported receiver so only our own widgets can trigger toggles -->
+        <receiver
+            android:name=".widget.WidgetToggleReceiver"
+            android:exported="false" />
+
+        <!-- Keep widgets synced after reboot or app update -->
+        <receiver
+            android:name=".widget.BootSyncReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Bonus Quick Settings Tile for Samsung One UI Quick Panel -->
+        <service
+            android:name=".tile.DevModeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_dev_safe"
+            android:label="@string/qs_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+    </application>
+</manifest>

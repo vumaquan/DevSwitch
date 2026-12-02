@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="btn_dark_text">#FF081410</color>
+
+    <color name="safe_bg">#FF0D2922</color>
+    <color name="safe_stroke">#FF1E6B53</color>
+    <color name="safe_accent">#FF34D399</color>
+    <color name="safe_text_sub">#FFA7F3D0</color>
+
+    <color name="dev_bg">#FF2E1908</color>
+    <color name="dev_stroke">#FF854614</color>
+    <color name="dev_accent">#FFFB923C</color>
+    <color name="dev_text_sub">#FFFED7AA</color>
+
+    <color name="partial_bg">#FF2B2208</color>
+    <color name="partial_stroke">#FF7A6112</color>
+    <color name="partial_accent">#FFFACC15</color>
+
+    <color name="setup_bg">#FF10223A</color>
+    <color name="setup_stroke">#FF254D82</color>
+    <color name="setup_accent">#FF60A5FA</color>
+    <color name="neutral_text_sub">#FFCBD5E1</color>
+
+    <color name="chip_safe_bg">#2434D399</color>
+    <color name="chip_dev_bg">#28FB923C</color>
+</resources>

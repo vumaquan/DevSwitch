@@ -1,0 +1,21 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+
+# Local SDK & signing secrets
+local.properties
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# Built release binaries (published via GitHub Releases)
+dist/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

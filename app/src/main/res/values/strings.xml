@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DevSwitch</string>
+    <string name="qs_tile_label">Dev Mode</string>
+    <string name="widget_compact_label">DevSwitch • Nút 1 chạm (1×1)</string>
+    <string name="widget_compact_desc">Bật/tắt triệt để Developer Mode, USB &amp; Wi-Fi Debug chỉ với 1 chạm</string>
+    <string name="widget_statusbar_label">DevSwitch • Thanh trạng thái (4×1)</string>
+    <string name="widget_statusbar_desc">Xem trực tiếp cờ DEV, USB, Wi-Fi và tắt an toàn ngân hàng bằng 1 nút</string>
+</resources>
