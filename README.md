@@ -1,6 +1,6 @@
 # DevSwitch
 
-**Ứng dụng bật/tắt 1 chạm toàn bộ Developer Mode, USB Debugging, Wi-Fi Debugging và Quyền trợ năng (Accessibility) — tối ưu cho Samsung Galaxy Z Fold 8 & các máy Android 11+.**
+**Ứng dụng bật/tắt 1 chạm toàn bộ Developer Mode, USB Debugging, Wi-Fi Debugging và Quyền trợ năng (Accessibility) dành cho các thiết bị Android 11+.**
 
 Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chính** trước khi mở các ứng dụng ngân hàng & bảo mật tại Việt Nam (**MB Bank, VCB Digibank, Techcombank, BIDV, VietinBank, ACB, VPBank, MoMo, VNeID...**) và bật lại toàn bộ chỉ bằng 1 chạm khi cần dev hoặc sử dụng các dịch vụ trợ năng.
 
@@ -21,10 +21,10 @@ Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chí
 - **1 chạm bật lại toàn bộ (ON)**:
   - Tự động bật lần lượt `Developer Mode` → `USB Debugging` → `Wi-Fi Debugging`.
   - Tự động **khôi phục lại các dịch vụ Quyền trợ năng đã sao lưu**. Có công tắc tùy chọn bật/tắt tự khôi phục và nút bật/tắt riêng Quyền trợ năng trong app.
-- **2 Widget màn hình chính chuẩn One UI (hỗ trợ cả Cover Screen & Main Screen trên Galaxy Z Fold 8)**:
+- **2 Widget màn hình chính gọn đẹp (hỗ trợ cả điện thoại thường, máy gập & máy tính bảng Android)**:
   - **Widget 1×1 (Nút 1 chạm)**: Hiển thị trực quan `SAFE / ALL OFF` (xanh ngọc), `DEV ON` hoặc `A11Y ON` (cam/vàng).
   - **Widget 4×1 (Thanh trạng thái)**: Hiển thị 4 chip trực tiếp `DEV`, `USB`, `Wi-Fi`, `A11Y` kèm nút bật/tắt 1 chạm.
-- **Quick Settings Tile**: Thêm ô **Dev Mode** vào thanh vuốt nhanh (Quick Panel) của One UI để tắt nhanh ở bất kỳ đâu.
+- **Quick Settings Tile**: Thêm ô **Dev Mode** vào thanh Cài đặt nhanh (Quick Settings) của Android để tắt nhanh ở bất kỳ đâu.
 - **Thân thiện tuyệt đối với App Ngân hàng**:
   - **Không Root**, **Không Accessibility Service**, **Không xin quyền Internet hay Overlay**.
   - Đóng gói bản **Release APK (`isDebuggable = false`)**, thu gọn R8, dung lượng chỉ ~1.6 MB.
@@ -33,7 +33,7 @@ Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chí
 
 ## Yêu cầu hệ thống
 
-- Điện thoại Android 11 trở lên (`minSdk = 30`), thiết kế thích ứng đặc biệt cho **Samsung Galaxy Z Fold** (One UI).
+- Điện thoại hoặc máy tính bảng chạy Android 11 trở lên (`minSdk = 30`), giao diện tự thích ứng mọi kích thước màn hình.
 - Một máy tính (Windows / macOS / Linux) + cáp USB để **cài và cấp quyền 1 lần duy nhất** (xem hướng dẫn cài ADB siêu dễ ngay bên dưới — người chưa dùng bao giờ cũng làm được trong 2 phút).
 
 ---
@@ -126,11 +126,8 @@ Khi hoàn tất, bạn có thể **rút cáp USB** — từ giờ trở đi dùn
 
 ### Bước 5: Đưa Widget 1 chạm ra màn hình chính
 1. Mở ứng dụng **DevSwitch** trên điện thoại → kiểm tra dòng trạng thái hiển thị **`WRITE_SECURE_SETTINGS: Đã sẵn sàng`**.
-2. Chọn **Widget 1×1** (nút gọn) hoặc **Thanh 4×1** (xem trực tiếp 4 cờ `DEV`, `USB`, `Wi-Fi`, `A11Y`) để ghim thẳng lên màn hình hiện tại:
-   - Gập máy rồi bấm ghim để đặt lên **màn hình ngoài (Cover Screen)**.
-   - Mở máy rồi bấm ghim để đặt lên **màn hình chính (Main Screen)**.
-   - Hoặc nhấn giữ khoảng trống trên màn hình chính One UI → **Widget** → tìm **DevSwitch**.
-3. *(Tùy chọn)* Vuốt thanh thông báo xuống 2 lần → bấm biểu tượng bút (Sửa) → kéo ô **Dev Mode** lên thanh **Cài đặt nhanh (Quick Panel)**.
+2. Chọn **Widget 1×1** (nút gọn) hoặc **Thanh 4×1** (xem trực tiếp 4 cờ `DEV`, `USB`, `Wi-Fi`, `A11Y`) để ghim thẳng ra màn hình chính (hoặc nhấn giữ khoảng trống trên màn hình chính → **Widget** → tìm **DevSwitch**).
+3. *(Tùy chọn)* Vuốt thanh thông báo xuống 2 lần → bấm biểu tượng chỉnh sửa → kéo ô **Dev Mode** lên thanh **Cài đặt nhanh (Quick Settings)**.
 
 ---
 
