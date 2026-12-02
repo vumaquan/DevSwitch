@@ -19,15 +19,21 @@ if [ -z "${APK_PATH:-}" ] || [ ! -f "$APK_PATH" ]; then
   exit 1
 fi
 
-# Tự động tìm công cụ adb
-if command -v adb >/dev/null 2>&1; then
+# Tự động tìm công cụ adb (hỗ trợ cả trường hợp đặt chung trong thư mục platform-tools)
+if [ -x "$SCRIPT_DIR/adb" ]; then
+  ADB="$SCRIPT_DIR/adb"
+elif [ -x "$SCRIPT_DIR/platform-tools/adb" ]; then
+  ADB="$SCRIPT_DIR/platform-tools/adb"
+elif command -v adb >/dev/null 2>&1; then
   ADB="adb"
 elif [ -x "$HOME/Library/Android/sdk/platform-tools/adb" ]; then
   ADB="$HOME/Library/Android/sdk/platform-tools/adb"
 elif [ -x "$HOME/Android/Sdk/platform-tools/adb" ]; then
   ADB="$HOME/Android/Sdk/platform-tools/adb"
 else
-  echo "❌ Không tìm thấy adb. Vui lòng cài Android Platform Tools (brew install android-platform-tools)."
+  echo "❌ Không tìm thấy công cụ adb trên máy."
+  echo "👉 Trên macOS, cài nhanh bằng lệnh: brew install --cask android-platform-tools"
+  echo "   Hoặc tải platform-tools từ Google rồi đặt file script & APK vào cùng thư mục platform-tools."
   exit 1
 fi
 

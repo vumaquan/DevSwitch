@@ -34,55 +34,107 @@ Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chí
 ## Yêu cầu hệ thống
 
 - Điện thoại Android 11 trở lên (`minSdk = 30`), thiết kế thích ứng đặc biệt cho **Samsung Galaxy Z Fold** (One UI).
-- Máy tính (macOS / Windows / Linux) cài sẵn `adb` ([Android Platform Tools](https://developer.android.com/tools/releases/platform-tools)) để **cấp quyền 1 lần duy nhất** lúc cài đặt.
+- Một máy tính (Windows / macOS / Linux) + cáp USB để **cài và cấp quyền 1 lần duy nhất** (xem hướng dẫn cài ADB siêu dễ ngay bên dưới — người chưa dùng bao giờ cũng làm được trong 2 phút).
 
 ---
 
-## Hướng dẫn cài đặt (Tiếng Việt — Chỉ cần làm 1 lần duy nhất)
+## Hướng dẫn cài đặt từ A–Z (Tiếng Việt — Chỉ cần làm 1 lần duy nhất)
 
-> **Tại sao cần bước ADB 1 lần?**  
-> Android không cho phép ứng dụng thường tự bật/tắt `Developer Mode`, `USB/Wi-Fi Debugging` hay `Accessibility`. Thay vì dùng Root hay Shizuku (vốn bị app ngân hàng chặn), DevSwitch chỉ dùng quyền chính chủ `WRITE_SECURE_SETTINGS` cấp 1 lần qua ADB. **Quyền này được Android lưu vĩnh viễn kể cả khi bạn tắt Developer Mode và khởi động lại máy.**
+> **Tại sao cần dùng máy tính (ADB) 1 lần đầu?**  
+> Android không cho phép ứng dụng thường tự bật/tắt `Developer Mode`, `USB/Wi-Fi Debugging` hay `Accessibility`. Thay vì dùng Root hay Shizuku (dễ bị app ngân hàng chặn), DevSwitch chỉ xin 1 quyền chính chủ duy nhất là `WRITE_SECURE_SETTINGS` thông qua công cụ `ADB` của Google. **Sau khi cấp xong, quyền này được Android lưu vĩnh viễn kể cả khi bạn tắt Developer Mode và khởi động lại máy — từ đó trở đi không cần máy tính nữa.**
 
-### Bước 1: Tải file cài đặt
-1. Truy cập mục [**Releases**](https://github.com/vumaquan/DevSwitch/releases/latest).
-2. Tải về file **`DevSwitch-v1.1.0-release.apk`** (và tải thêm `install_and_grant.sh` cho Mac/Linux hoặc `install_and_grant.bat` cho Windows đặt chung vào 1 thư mục nếu muốn cài tự động).
+---
 
-### Bước 2: Chuẩn bị trên điện thoại (Samsung Galaxy Z Fold 8 / Android)
-1. Bật tạm chế độ nhà phát triển: vào **Cài đặt → Thông tin điện thoại → Thông tin phần mềm**, chạm **7 lần** vào **Số hiệu bản tạo (Build number)**.
-2. Vào **Cài đặt → Cài đặt cho người phát triển** → bật tạm **Gỡ lỗi USB (USB Debugging)**.
-3. **Lưu ý riêng cho máy Samsung One UI**: vào **Cài đặt → Bảo mật và quyền riêng tư → Trình tự động chặn (Auto Blocker)** và **tạm tắt** khi cắm cáp cài lần đầu *(sau khi cài xong bạn có thể bật lại Auto Blocker bình thường)*.
-4. Cắm cáp USB nối điện thoại với máy tính. Khi màn hình điện thoại hiện thông báo *"Cho phép gỡ lỗi USB?"*, tích chọn **Luôn cho phép** rồi bấm **Cho phép (Allow)**.
+### Bước 1: Cài công cụ ADB trên máy tính (bỏ qua nếu máy bạn đã có ADB)
 
-### Bước 3: Cài APK & Cấp quyền `WRITE_SECURE_SETTINGS`
+> **Mẹo kiểm tra nhanh:** Mở Terminal / Command Prompt và gõ `adb version`. Nếu hiện số phiên bản (ví dụ `Android Debug Bridge version 1.0.41`) nghĩa là máy đã có sẵn, bạn chuyển thẳng sang **Bước 2**.
 
-#### Cách A — Tự động bằng script (Khuyên dùng)
+#### Trên Windows (10 / 11) — chọn 1 trong 2 cách
+- **Cách 1 (Nhanh nhất — 1 dòng lệnh):**
+  1. Bấm nút **Start** → gõ `PowerShell` (hoặc `Terminal`) → mở lên.
+  2. Dán lệnh sau và nhấn **Enter**:
+     ```powershell
+     winget install Google.PlatformTools
+     ```
+  3. **Đóng cửa sổ PowerShell lại rồi mở lại** (bắt buộc để Windows nhận lệnh `adb`).
+- **Cách 2 (Không cần cài đặt — chỉ cần giải nén file ZIP):**
+  1. Tải bộ công cụ chính chủ của Google tại đây: [platform-tools-latest-windows.zip](https://dl.google.com/android/repository/platform-tools-latest-windows.zip)
+  2. Nhấp chuột phải vào file `.zip` vừa tải → chọn **Extract All (Giải nén)** → bạn sẽ có thư mục `platform-tools` chứa file `adb.exe`.
+  3. Ở Bước 2 bên dưới, bạn chỉ cần **đặt file `.apk` và `install_and_grant.bat` vào chung trong thư mục `platform-tools`** này là script tự nhận `adb.exe` luôn!
 
-- **Trên macOS / Linux:** Mở Terminal tại thư mục chứa file đã tải và chạy:
-  ```bash
-  chmod +x install_and_grant.sh
-  ./install_and_grant.sh
-  ```
-- **Trên Windows:** Nhấp đúp vào file **`install_and_grant.bat`** (đặt cùng thư mục với file `.apk`).
+*(Lưu ý cho máy Samsung trên Windows: nếu cắm cáp vào mà máy tính không thấy điện thoại, hãy cài thêm [Samsung Android USB Driver](https://developer.samsung.com/android-usb-driver) rồi rút cáp cắm lại.)*
 
-#### Cách B — Chạy lệnh ADB thủ công
+#### Trên macOS — chọn 1 trong 2 cách
+- **Cách 1 (Nếu máy đã có Homebrew):**
+  1. Mở ứng dụng **Terminal** (bấm `Command + Space`, gõ `Terminal`, nhấn Enter).
+  2. Chạy lệnh:
+     ```bash
+     brew install --cask android-platform-tools
+     ```
+- **Cách 2 (Không cần Homebrew — chỉ cần giải nén file ZIP):**
+  1. Tải bộ công cụ chính chủ của Google tại đây: [platform-tools-latest-darwin.zip](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip)
+  2. Nhấp đúp file `.zip` để giải nén ra thư mục `platform-tools` (bên trong có file `adb`).
+  3. Ở Bước 2 bên dưới, chỉ cần **đặt file `.apk` và `install_and_grant.sh` vào chung trong thư mục `platform-tools`** này là script tự tìm thấy `adb` ngay!
+
+#### Trên Linux (Ubuntu / Debian)
+```bash
+sudo apt update && sudo apt install -y android-tools-adb
+```
+
+---
+
+### Bước 2: Tải file cài đặt DevSwitch
+1. Truy cập mục [**GitHub Releases**](https://github.com/vumaquan/DevSwitch/releases/latest).
+2. Tải về 2 file đặt vào **cùng 1 thư mục** *(nếu bạn dùng Cách 2 tải ZIP ở Bước 1 thì bỏ thẳng vào trong thư mục `platform-tools`)*:
+   - `DevSwitch-v1.1.0-release.apk`
+   - `install_and_grant.bat` (nếu dùng Windows) **hoặc** `install_and_grant.sh` (nếu dùng macOS / Linux)
+
+---
+
+### Bước 3: Bật tạm Gỡ lỗi USB trên điện thoại
+1. Trên điện thoại, vào **Cài đặt → Thông tin điện thoại → Thông tin phần mềm**, chạm **7 lần liên tiếp** vào dòng **Số hiệu bản tạo (Build number)** (nhập mã PIN nếu được hỏi) để mở mục cài đặt nhà phát triển.
+2. Quay lại **Cài đặt**, kéo xuống cuối vào **Cài đặt cho người phát triển (Developer options)** → gạt bật **Gỡ lỗi USB (USB Debugging)**.
+3. **Quan trọng với máy Samsung (One UI 6 / 7 / 8):** vào **Cài đặt → Bảo mật và quyền riêng tư → Trình tự động chặn (Auto Blocker)** và **tạm tắt** trong lúc cài lần đầu *(cài xong ở Bước 4 bạn có thể bật lại Auto Blocker bình thường)*.
+4. Dùng cáp USB nối điện thoại với máy tính. Khi màn hình điện thoại bật hộp thoại *"Cho phép gỡ lỗi USB?"*, tích chọn **Luôn cho phép từ máy tính này** rồi bấm **Cho phép (Allow)**.
+
+---
+
+### Bước 4: Cài APK & Cấp quyền `WRITE_SECURE_SETTINGS` (1 lần duy nhất)
+
+#### Cách A — Chạy script tự động (Dễ nhất, khuyên dùng)
+- **Trên Windows:** Nhấp đúp chuột vào file **`install_and_grant.bat`**. Chờ hiện `[THANH CONG]` là xong!
+- **Trên macOS / Linux:**
+  1. Nhấp chuột phải vào thư mục chứa file → chọn **New Terminal at Folder** (hoặc mở Terminal rồi kéo thả thư mục vào sau chữ `cd `).
+  2. Chạy 2 lệnh sau:
+     ```bash
+     chmod +x install_and_grant.sh
+     ./install_and_grant.sh
+     ```
+  3. Chờ hiện `🎉 HOÀN TẤT!` là xong!
+
+#### Cách B — Gõ 2 lệnh ADB thủ công (nếu không dùng script)
+Mở Terminal / Command Prompt ngay tại thư mục chứa file `.apk` và chạy:
 ```bash
 adb install -r DevSwitch-v1.1.0-release.apk
 adb shell pm grant com.maquan.devswitch android.permission.WRITE_SECURE_SETTINGS
 ```
+*(Nếu dùng file ZIP `platform-tools` trên macOS/Linux mà chưa cài vào PATH, đổi `adb` thành `./adb`.)*
 
-*(Nếu dùng ADB trên macOS chưa có trong PATH, có thể cài nhanh bằng `brew install android-platform-tools`.)*
+Khi hoàn tất, bạn có thể **rút cáp USB** — từ giờ trở đi dùng hoàn toàn độc lập trên điện thoại!
 
-Khi thấy báo thành công, bạn có thể **rút cáp USB** — từ giờ trở đi không cần máy tính nữa!
+---
 
-### Bước 4: Đưa Widget 1 chạm ra màn hình chính Galaxy Z Fold 8
-1. Mở ứng dụng **DevSwitch** trên điện thoại → kiểm tra dòng dưới cùng hiển thị **`WRITE_SECURE_SETTINGS: Đã sẵn sàng`**.
+### Bước 5: Đưa Widget 1 chạm ra màn hình chính Galaxy Z Fold 8
+1. Mở ứng dụng **DevSwitch** trên điện thoại → kiểm tra dòng trạng thái hiển thị **`WRITE_SECURE_SETTINGS: Đã sẵn sàng`**.
 2. Chọn **Widget 1×1** (nút gọn) hoặc **Thanh 4×1** (xem trực tiếp 4 cờ `DEV`, `USB`, `Wi-Fi`, `A11Y`) để ghim thẳng lên màn hình hiện tại:
    - Gập máy rồi bấm ghim để đặt lên **màn hình ngoài (Cover Screen)**.
    - Mở máy rồi bấm ghim để đặt lên **màn hình chính (Main Screen)**.
    - Hoặc nhấn giữ khoảng trống trên màn hình chính One UI → **Widget** → tìm **DevSwitch**.
 3. *(Tùy chọn)* Vuốt thanh thông báo xuống 2 lần → bấm biểu tượng bút (Sửa) → kéo ô **Dev Mode** lên thanh **Cài đặt nhanh (Quick Panel)**.
 
-### Bước 5: Sử dụng hàng ngày
+---
+
+### Bước 6: Sử dụng hàng ngày
 - **Trước khi mở app ngân hàng (MB Bank, VCB, Techcombank, BIDV, VNeID...)**: chạm 1 lần vào Widget cho tới khi hiện màu xanh ngọc **`SAFE / ALL OFF`** (`DEV OFF`, `USB OFF`, `Wi-Fi OFF`, `A11Y OFF`).
 - **Khi cần dev hoặc chơi game cần trợ năng (ZFold8 GamePad)**: chạm lại 1 lần để bật toàn bộ.
 
@@ -90,6 +142,9 @@ Khi thấy báo thành công, bạn có thể **rút cáp USB** — từ giờ t
 
 ## Câu hỏi thường gặp (FAQ)
 
+- **Chạy `adb devices` không thấy điện thoại hoặc báo `unauthorized`?**
+  - Nếu báo `unauthorized`: nhìn vào màn hình điện thoại và bấm **Cho phép (Allow)** gỡ lỗi USB (nếu không thấy hộp thoại, rút cáp ra rồi cắm lại).
+  - Nếu không hiện thiết bị nào: thử đổi dây cáp USB có truyền dữ liệu (một số dây chỉ sạc được), trên Windows hãy cài thêm [Samsung USB Driver](https://developer.samsung.com/android-usb-driver), và kiểm tra đã tạm tắt **Auto Blocker** trên Samsung chưa.
 - **Bật ON nhưng Wi-Fi Debugging không tự bật?**  
   Android chỉ cho phép bật `adb_wifi_enabled` khi điện thoại **đang kết nối Wi-Fi**. Nếu lúc bấm ON máy đang dùng 4G/5G, DevSwitch sẽ bật sẵn Dev Mode + USB Debugging, sau đó khi bạn vào lại Wi-Fi có thể bấm nút **"Bật lại Wi-Fi Debugging"** trong app (hoặc tắt/bật lại Widget).
 - **Cập nhật phiên bản DevSwitch mới có phải cấp lại quyền ADB không?**  
