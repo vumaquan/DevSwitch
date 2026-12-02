@@ -2,7 +2,7 @@
 
 **Ứng dụng bật/tắt 1 chạm toàn bộ Developer Mode, USB Debugging, Wi-Fi Debugging và Quyền trợ năng (Accessibility) — tối ưu cho Samsung Galaxy Z Fold 8 & các máy Android 11+.**
 
-Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chính** trước khi mở các ứng dụng ngân hàng & bảo mật tại Việt Nam (**MB Bank, VCB Digibank, Techcombank, BIDV, VietinBank, ACB, VPBank, MoMo, VNeID...**) và bật lại toàn bộ chỉ bằng 1 chạm khi cần dev hoặc chơi game (tự động khôi phục các dịch vụ trợ năng như **ZFold8 GamePad**).
+Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chính** trước khi mở các ứng dụng ngân hàng & bảo mật tại Việt Nam (**MB Bank, VCB Digibank, Techcombank, BIDV, VietinBank, ACB, VPBank, MoMo, VNeID...**) và bật lại toàn bộ chỉ bằng 1 chạm khi cần dev hoặc sử dụng các dịch vụ trợ năng.
 
 > **Tải bản cài đặt mới nhất (APK đã ký):** [GitHub Releases](https://github.com/vumaquan/DevSwitch/releases/latest)
 
@@ -20,13 +20,13 @@ Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chí
   - **Ưu tiên an toàn**: chỉ cần *bất kỳ* cờ dev/debug/trợ năng nào đang bật, 1 chạm sẽ luôn **tắt sạch tất cả**.
 - **1 chạm bật lại toàn bộ (ON)**:
   - Tự động bật lần lượt `Developer Mode` → `USB Debugging` → `Wi-Fi Debugging`.
-  - Tự động **khôi phục lại các dịch vụ Quyền trợ năng đã sao lưu** (như **ZFold8 GamePad**). Có công tắc tùy chọn bật/tắt tự khôi phục và nút bật/tắt riêng Quyền trợ năng trong app.
+  - Tự động **khôi phục lại các dịch vụ Quyền trợ năng đã sao lưu**. Có công tắc tùy chọn bật/tắt tự khôi phục và nút bật/tắt riêng Quyền trợ năng trong app.
 - **2 Widget màn hình chính chuẩn One UI (hỗ trợ cả Cover Screen & Main Screen trên Galaxy Z Fold 8)**:
   - **Widget 1×1 (Nút 1 chạm)**: Hiển thị trực quan `SAFE / ALL OFF` (xanh ngọc), `DEV ON` hoặc `A11Y ON` (cam/vàng).
   - **Widget 4×1 (Thanh trạng thái)**: Hiển thị 4 chip trực tiếp `DEV`, `USB`, `Wi-Fi`, `A11Y` kèm nút bật/tắt 1 chạm.
 - **Quick Settings Tile**: Thêm ô **Dev Mode** vào thanh vuốt nhanh (Quick Panel) của One UI để tắt nhanh ở bất kỳ đâu.
 - **Thân thiện tuyệt đối với App Ngân hàng**:
-  - **Không Root**, **Không Shizuku**, **Không Accessibility Service**, **Không xin quyền Internet hay Overlay**.
+  - **Không Root**, **Không Accessibility Service**, **Không xin quyền Internet hay Overlay**.
   - Đóng gói bản **Release APK (`isDebuggable = false`)**, thu gọn R8, dung lượng chỉ ~1.6 MB.
 
 ---
@@ -38,10 +38,10 @@ Giúp bạn **tắt triệt để chỉ với 1 nút bấm trên màn hình chí
 
 ---
 
-## Hướng dẫn cài đặt từ A–Z (Tiếng Việt — Chỉ cần làm 1 lần duy nhất)
+## Hướng dẫn cài đặt
 
 > **Tại sao cần dùng máy tính (ADB) 1 lần đầu?**  
-> Android không cho phép ứng dụng thường tự bật/tắt `Developer Mode`, `USB/Wi-Fi Debugging` hay `Accessibility`. Thay vì dùng Root hay Shizuku (dễ bị app ngân hàng chặn), DevSwitch chỉ xin 1 quyền chính chủ duy nhất là `WRITE_SECURE_SETTINGS` thông qua công cụ `ADB` của Google. **Sau khi cấp xong, quyền này được Android lưu vĩnh viễn kể cả khi bạn tắt Developer Mode và khởi động lại máy — từ đó trở đi không cần máy tính nữa.**
+> Android không cho phép ứng dụng thường tự bật/tắt `Developer Mode`, `USB/Wi-Fi Debugging` hay `Accessibility`. Thay vì dùng Root (dễ bị app ngân hàng chặn), DevSwitch chỉ xin 1 quyền chính chủ duy nhất là `WRITE_SECURE_SETTINGS` thông qua công cụ `ADB` của Google. **Sau khi cấp xong, quyền này được Android lưu vĩnh viễn kể cả khi bạn tắt Developer Mode và khởi động lại máy — từ đó trở đi không cần máy tính nữa.**
 
 ---
 
@@ -124,7 +124,7 @@ Khi hoàn tất, bạn có thể **rút cáp USB** — từ giờ trở đi dùn
 
 ---
 
-### Bước 5: Đưa Widget 1 chạm ra màn hình chính Galaxy Z Fold 8
+### Bước 5: Đưa Widget 1 chạm ra màn hình chính
 1. Mở ứng dụng **DevSwitch** trên điện thoại → kiểm tra dòng trạng thái hiển thị **`WRITE_SECURE_SETTINGS: Đã sẵn sàng`**.
 2. Chọn **Widget 1×1** (nút gọn) hoặc **Thanh 4×1** (xem trực tiếp 4 cờ `DEV`, `USB`, `Wi-Fi`, `A11Y`) để ghim thẳng lên màn hình hiện tại:
    - Gập máy rồi bấm ghim để đặt lên **màn hình ngoài (Cover Screen)**.
@@ -136,7 +136,7 @@ Khi hoàn tất, bạn có thể **rút cáp USB** — từ giờ trở đi dùn
 
 ### Bước 6: Sử dụng hàng ngày
 - **Trước khi mở app ngân hàng (MB Bank, VCB, Techcombank, BIDV, VNeID...)**: chạm 1 lần vào Widget cho tới khi hiện màu xanh ngọc **`SAFE / ALL OFF`** (`DEV OFF`, `USB OFF`, `Wi-Fi OFF`, `A11Y OFF`).
-- **Khi cần dev hoặc chơi game cần trợ năng (ZFold8 GamePad)**: chạm lại 1 lần để bật toàn bộ.
+- **Khi cần dev hoặc dùng ứng dụng cần quyền trợ năng**: chạm lại 1 lần để bật toàn bộ.
 
 ---
 
